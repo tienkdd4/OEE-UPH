@@ -12,7 +12,7 @@
   <script defer src="https://jsdelivr.net"></script>
 </head>
 <body>
-  <!-- ==================== [BẮT ĐẦU HTML 1: HEADER, MENU 8 TAB & BỘ LỌC] ==================== -->
+  <!-- ==================== [BẮT ĐẦU KHUNG HTML 1: HEADER, MENU (NHẬP LIỆU LÊN ĐẦU) & BỘ LỌC] ==================== -->
 <div class="app-container">
   <header class="glass-panel header-panel">
     <button id="btnTheme" class="theme-toggle-btn">🌙 Dark Mode</button>
@@ -23,11 +23,11 @@
     </div>
 
     <nav class="pill-nav">
+      <button data-tab="input" id="btn-input" class="pill-btn">✍️ Nhập Liệu</button>
       <button data-tab="oee" id="btn-oee" class="pill-btn active">📊 Dashboard OEE</button>
       <button data-tab="uph" id="btn-uph" class="pill-btn">⚡ Dashboard UPH</button>
       <button data-tab="downtime" id="btn-downtime" class="pill-btn">⏱️ Downtime</button>
       <button data-tab="ng" id="btn-ng" class="pill-btn">⚠️ Hàng Hư</button>
-      <button data-tab="input" id="btn-input" class="pill-btn">✍️ Nhập Liệu</button>
       <button data-tab="records" id="btn-records" class="pill-btn">📋 Dữ Liệu Đã Nhập</button>
       <button data-tab="feedback" id="btn-feedback" class="pill-btn">💬 Phản Hồi</button>
       <button id="btnSyncNow" class="pill-btn sync-pill">
@@ -39,7 +39,7 @@
 
   <section id="filterBar" class="glass-panel filter-panel">
     <div class="filter-label">
-      Bộ lọc dữ liệu <span class="filter-hint">(Tự động cập nhật Dashboard & Dữ liệu đã nhập)</span>
+      Bộ lọc dữ liệu <span class="filter-hint">(Tự động cập nhật toàn bộ Dashboard & Dữ liệu đã nhập)</span>
     </div>
     <div class="filter-controls">
       <select id="filterYear" class="pill-select">
@@ -58,7 +58,6 @@
 
       <input type="text" id="filterDate" placeholder="📅 Chọn ngày" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'" class="pill-select" title="Lọc theo ngày cụ thể">
 
-
       <select id="filterShift" class="pill-select">
         <option value="ALL">Tất cả ca</option>
         <option value="CA1">Ca 1 (Ngày)</option>
@@ -75,7 +74,8 @@
   </section>
 
   <main class="main-content">
-<!-- ==================== [KẾT THÚC HTML 1] ==================== -->
+<!-- ==================== [KẾT THÚC KHUNG HTML 1] ==================== -->
+
 <!-- ==================== [BẮT ĐẦU HTML 2: TAB 1 - DASHBOARD OEE] ==================== -->
     <div id="tab-oee" class="tab-content active">
       <div class="glass-panel kpi-wrapper">
@@ -241,133 +241,42 @@
       </div>
     </div>
 <!-- ==================== [KẾT THÚC HTML 3] ==================== -->
-<!-- ==================== [BẮT ĐẦU HTML 4: TAB DOWNTIME & TAB HÀNG HƯ CHUYÊN SÂU] ==================== -->
-    <div id="tab-downtime" class="tab-content" style="display: none;">
-      <div class="glass-panel kpi-wrapper">
-        <div class="kpi-grid-4">
-          <div class="kpi-subcard neon-card">
-            <div class="kpi-info">
-              <span class="kpi-title title-red">Tổng Dừng Ngoài Kế Hoạch</span>
-              <span id="dt-kpi-count" class="kpi-sub">0 lần dừng máy</span>
-              <div id="dt-kpi-total" class="kpi-val val-red">0p</div>
-            </div>
-            <div id="ring-dt-rate" class="kpi-ring ring-red">0%</div>
-          </div>
-
-          <div class="kpi-subcard neon-card">
-            <div class="kpi-info">
-              <span class="kpi-title title-blue">Tổng Plan Downtime</span>
-              <span class="kpi-sub">Dừng bảo trì / kế hoạch</span>
-              <div id="dt-kpi-plan" class="kpi-val val-blue">0p</div>
-            </div>
-            <div id="ring-dt-plan" class="kpi-ring ring-blue">0%</div>
-          </div>
-
-          <div class="kpi-subcard neon-card">
-            <div class="kpi-info">
-              <span class="kpi-title title-orange">Top 1 Mã Dừng Máy</span>
-              <span id="dt-kpi-top-name" class="kpi-sub">Chưa có dữ liệu</span>
-              <div id="dt-kpi-top-code" class="kpi-val val-orange">-</div>
-            </div>
-            <div id="ring-dt-top" class="kpi-ring ring-orange">0%</div>
-          </div>
-
-          <div class="kpi-subcard neon-card">
-            <div class="kpi-info">
-              <span class="kpi-title title-purple">TB Phút Dừng / Ca</span>
-              <span class="kpi-sub">Mức độ ảnh hưởng trung bình</span>
-              <div id="dt-kpi-avg" class="kpi-val val-purple">0p</div>
-            </div>
-            <div id="ring-dt-avail" class="kpi-ring ring-purple">100%</div>
+<!-- ==================== [BẮT ĐẦU KHUNG HTML 4: TAB 4 - DỮ LIỆU ĐÃ NHẬP] ==================== -->
+    <div id="tab-records" class="tab-content" style="display: none;">
+      <div class="glass-panel table-panel neon-card">
+        <div class="panel-header-row" style="flex-wrap: wrap; gap: 10px;">
+          <h3>📋 Danh Sách Dữ Liệu Sản Xuất Đã Nhập <span id="recordCountBadge" class="badge-pass" style="margin-left:8px;">Hiển thị: 0 bản ghi</span></h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <input type="text" id="searchRecordText" placeholder="🔍 Tìm công đoạn, mã NG, dừng máy..." class="pill-select" style="min-width: 220px;">
+            <button type="button" id="btnExportRecords" class="pill-reset-btn">📥 Xuất Excel Dữ Liệu</button>
           </div>
         </div>
-      </div>
-
-      <div class="glass-panel chart-panel neon-card">
-        <div class="panel-header-row"><h3>📊 Biểu Đồ Pareto 80/20 Nguyên Nhân Dừng Máy (Phút Dừng & Tỷ Trọng Tích Lũy %)</h3></div>
-        <div class="chart-box"><canvas id="dtParetoChart"></canvas></div>
-      </div>
-
-      <div class="glass-panel table-panel neon-card">
-        <div class="panel-header-row"><h3>📋 Bảng Phân Tích Chi Tiết Từng Mã Dừng Máy & Hướng Xử Lý</h3></div>
         <div class="table-responsive">
           <table class="modern-table">
             <thead>
               <tr>
-                <th>Hạng</th><th>Mã Code</th><th>Tên Nguyên Nhân Dừng Máy</th><th>Số Lần</th>
-                <th>Tổng Thời Gian</th><th>Tỷ Trọng (%)</th><th>Tích Lũy (%)</th>
-                <th>Công Đoạn Ảnh Hưởng</th><th>Hành Động Khắc Phục</th>
+                <th>Ngày</th>
+                <th>Ca</th>
+                <th>Công đoạn</th>
+                <th>Plan (p)</th>
+                <th>Down (p)</th>
+                <th>SL Đạt</th>
+                <th>SL NG</th>
+                <th>Chi tiết NG</th>
+                <th>Chi tiết Dừng</th>
+                <th>Plan DT</th>
+                <th>OEE</th>
+                <th>UPH</th>
+                <th>Thao tác</th>
               </tr>
             </thead>
-            <tbody id="table-dt-analysis"></tbody>
+            <tbody id="table-records"></tbody>
           </table>
         </div>
       </div>
     </div>
+<!-- ==================== [KẾT THÚC KHUNG HTML 4] ==================== -->
 
-    <div id="tab-ng" class="tab-content" style="display: none;">
-      <div class="glass-panel kpi-wrapper">
-        <div class="kpi-grid-4">
-          <div class="kpi-subcard neon-card">
-            <div class="kpi-info">
-              <span class="kpi-title title-red">Tổng Sản Lượng Hư (NG)</span>
-              <span id="ng-kpi-total-all" class="kpi-sub">Trên tổng 0 sản phẩm</span>
-              <div id="ng-kpi-total" class="kpi-val val-red">0</div>
-            </div>
-            <div id="ring-ng-tab-rate" class="kpi-ring ring-red">0%</div>
-          </div>
-
-          <div class="kpi-subcard neon-card">
-            <div class="kpi-info">
-              <span class="kpi-title title-orange">Tỉ Lệ Hư Chung</span>
-              <span class="kpi-sub">NG / (OK + NG)</span>
-              <div id="ng-kpi-rate" class="kpi-val val-orange">0%</div>
-            </div>
-            <div id="ring-ng-tab-qual" class="kpi-ring ring-green">100%</div>
-          </div>
-
-          <div class="kpi-subcard neon-card">
-            <div class="kpi-info">
-              <span class="kpi-title title-purple">Top 1 Mã Lỗi Hư</span>
-              <span id="ng-kpi-top-name" class="kpi-sub">Chưa có dữ liệu</span>
-              <div id="ng-kpi-top-code" class="kpi-val val-purple">-</div>
-            </div>
-            <div id="ring-ng-tab-top" class="kpi-ring ring-purple">0%</div>
-          </div>
-
-          <div class="kpi-subcard neon-card">
-            <div class="kpi-info">
-              <span class="kpi-title title-blue">Số Loại Lỗi Phát Sinh</span>
-              <span class="kpi-sub">Đa dạng mã lỗi trong kỳ</span>
-              <div id="ng-kpi-types" class="kpi-val val-blue">0</div>
-            </div>
-            <div id="ring-ng-tab-types" class="kpi-ring ring-blue">0</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="glass-panel chart-panel neon-card">
-        <div class="panel-header-row"><h3>📊 Biểu Đồ Pareto 80/20 Phân Tích Hàng Hư (Số Lượng NG & Tỷ Trọng Tích Lũy %)</h3></div>
-        <div class="chart-box"><canvas id="ngParetoChart"></canvas></div>
-      </div>
-
-      <div class="glass-panel table-panel neon-card">
-        <div class="panel-header-row"><h3>📋 Bảng Phân Tích Chi Tiết Từng Mã Lỗi Hàng Hư & Biện Pháp Kiểm Soát</h3></div>
-        <div class="table-responsive">
-          <table class="modern-table">
-            <thead>
-              <tr>
-                <th>Hạng</th><th>Mã Lỗi NG</th><th>Tên Lỗi Chi Tiết</th><th>Số Ca Bị Lỗi</th>
-                <th>Tổng SL Hư (pcs)</th><th>Tỷ Trọng Lỗi (%)</th><th>Tích Lũy (%)</th>
-                <th>Công Đoạn Phát Sinh</th><th>Biện Pháp Kiểm Soát</th>
-              </tr>
-            </thead>
-            <tbody id="table-ng-analysis"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-<!-- ==================== [KẾT THÚC HTML 4] ==================== -->
 <!-- ==================== [BẮT ĐẦU HTML 5: TAB NHẬP LIỆU] ==================== -->
     <div id="tab-input" class="tab-content" style="display: none;">
       <form id="prodForm" class="modern-form full-container-form">
@@ -855,4 +764,3 @@
   <script src="./script.js"></script>
 </body>
 </html>
-
