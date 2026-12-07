@@ -449,3 +449,23 @@ body.dark-mode .glass-panel:hover {
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.92), 0 0 24px rgba(139, 92, 246, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 /* ==================== [KẾT THÚC KHUNG CSS BỔ SUNG PANEL PHÁT SÁNG] ==================== */
+/* ==================== [BẮT ĐẦU KHUNG CSS BỔ SUNG: NỀN PANEL BIỂU ĐỒ OEE LOSS] ==================== */
+body:not(.dark-mode) .chart-panel:has(#lossChart) {
+  background: linear-gradient(180deg, #008b6c 0%, #0ea882 55%, #3be0a8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+body:not(.dark-mode) .chart-panel:has(#lossChart) .panel-header-row h3 {
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+/* ==================== [KẾT THÚC KHUNG CSS BỔ SUNG] ==================== */
+/* ==================== [BẮT ĐẦU KHUNG CSS BỔ SUNG: NỀN PANEL BIỂU ĐỒ LINE THEO ẢNH MẪU] ==================== */
+body.dark-mode .chart-panel:has(#uphChart),
+body.dark-mode .chart-panel:has(#oeeChart),
+body.dark-mode .chart-panel:has(#procUphChart) {
+  background: #15161b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.88);
+}
+/* ==================== [KẾT THÚC KHUNG CSS BỔ SUNG] ==================== */
